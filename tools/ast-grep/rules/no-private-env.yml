@@ -1,0 +1,12 @@
+id: no-private-env
+language: Tsx
+severity: error
+message: Only read public Expo variables via dot notation. Keep secrets on the server. See .agents/rules/services.md
+files: ['app/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}']
+rule:
+  any:
+    - pattern: process.env[$KEY]
+    - all:
+        - pattern: process.env.$KEY
+        - not:
+            regex: '^process\.env\.(NODE_ENV|EXPO_PUBLIC_[A-Z0-9_]+)$'

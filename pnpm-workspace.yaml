@@ -1,0 +1,11 @@
+nodeLinker: hoisted
+onlyBuiltDependencies:
+  - '@ast-grep/cli'
+  - unrs-resolver
+  - sharp
+  - '@parcel/watcher'
+# Remove when Expo and Jest's dependency ranges include the patched lines.
+overrides:
+  'glob@>=10 <14.0.6': ^14.0.6
+  'minimatch@>=9 <11.0.8': ^11.0.8
+  'parse5@7': ^8.1.1

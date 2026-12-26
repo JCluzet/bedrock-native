@@ -1,0 +1,14 @@
+rules:
+  - id: no-eval
+    patterns:
+      - pattern: eval(...)
+    message: 'eval() is forbidden — security risk'
+    languages: [typescript]
+    severity: ERROR
+
+  - id: no-async-in-useeffect
+    patterns:
+      - pattern-regex: '\buseEffect\s*\(\s*async\b'
+    message: 'Do not pass an async function to useEffect. Use an inner async function instead.'
+    languages: [typescript]
+    severity: ERROR

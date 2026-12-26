@@ -1,0 +1,33 @@
+@import 'tailwindcss' source(none);
+@import 'uniwind';
+@source './src';
+@source './app';
+
+@layer theme {
+  :root {
+    @variant light {
+      --color-background: #f3f4ee;
+      --color-card: #ffffff;
+      --color-foreground: #162f2b;
+      --color-muted: #526661;
+      --color-primary: #066451;
+      --color-on-primary: #ffffff;
+      --color-border: #d3ddd7;
+      --color-danger: #ad263d;
+      --color-accent: #d4f78a;
+      --color-on-accent: #173a30;
+    }
+    @variant dark {
+      --color-background: #101e1b;
+      --color-card: #1d312c;
+      --color-foreground: #f5f7ed;
+      --color-muted: #b7ccc2;
+      --color-primary: #a7e4c2;
+      --color-on-primary: #112e24;
+      --color-border: #385049;
+      --color-danger: #ffa9b3;
+      --color-accent: #d4f78a;
+      --color-on-accent: #173a30;
+    }
+  }
+}

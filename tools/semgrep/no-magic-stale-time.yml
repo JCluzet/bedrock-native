@@ -1,0 +1,30 @@
+rules:
+  # Forbids magic-number `staleTime`/`gcTime` inside `useQuery({...})`. Cache
+  # windows must reference a named `STALE.*` profile (a shared cache policy)
+  # to keep cache windows consistent.
+  - id: no-magic-stale-time
+    message: >
+      Magic-number `staleTime`/`gcTime` in a useQuery. Reference a named
+      profile from `a shared cache policy` (e.g. `STALE.standard`) instead of
+      a raw number. See .agents/rules/state.md.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include:
+        - '**/app/**'
+        - '**/features/**'
+        - '**/components/**'
+        - '**/lib/**'
+      exclude:
+        - '**/*.test.*'
+        - '**/*.spec.*'
+        - '**/lib/query/**'
+    patterns:
+      - pattern-inside: useQuery({...})
+      - pattern-either:
+          - pattern: 'staleTime: $V'
+          - pattern: 'gcTime: $V'
+      - pattern-not: 'staleTime: STALE.$P'
+      - pattern-not: 'gcTime: STALE.$P'
+      - pattern-not: 'staleTime: STALE[$K]'
+      - pattern-not: 'gcTime: STALE[$K]'

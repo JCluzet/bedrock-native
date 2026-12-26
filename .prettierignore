@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.expo/
+
+# Cache
+.cache/
+coverage/
+
+# Generated files
+*.lock
+package-lock.json
+
+# Assets
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+
+# Native
+ios/
+android/
+
+pnpm-lock.yaml
+uniwind-types.d.ts
+expo-env.d.ts

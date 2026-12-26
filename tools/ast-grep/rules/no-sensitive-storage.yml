@@ -1,0 +1,9 @@
+id: no-sensitive-storage
+language: Tsx
+severity: error
+message: Keep device persistence inside services. See .agents/rules/services.md
+files: ['app/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}']
+ignores: ['src/**/services/**/*.ts', '**/*.test.*']
+rule:
+  kind: import_statement
+  regex: '(@react-native-async-storage/async-storage|expo-secure-store)'

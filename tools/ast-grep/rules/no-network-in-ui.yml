@@ -1,0 +1,10 @@
+id: no-network-in-ui
+language: Tsx
+severity: error
+message: Put fetch in a service and expose a query hook. See .agents/rules/services.md
+files: ['app/**/*.tsx', 'src/**/*.tsx', 'src/**/hooks/**/*.ts']
+rule:
+  any:
+    - pattern: fetch($$$ARGS)
+    - pattern: globalThis.fetch($$$ARGS)
+    - pattern: window.fetch($$$ARGS)
